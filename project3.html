@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>P3 Package | Jalisa Bass</title>
+    <title>P3: AI Agent Engineering | Jalisa Bass</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -41,9 +41,9 @@
             background: linear-gradient(90deg, #9b59b6, #8e44ad);
         }
         .project-container {
-            max-width: 900px;
+            max-width: 1000px;
             margin: 0 auto;
-            padding: 120px 40px 80px;
+            padding: 140px 40px 80px;
         }
         .project-header {
             text-align: center;
@@ -73,7 +73,7 @@
             margin-bottom: 20px;
         }
         .section {
-            margin-bottom: 50px;
+            margin-bottom: 60px;
         }
         .section h2 {
             color: #9b59b6;
@@ -90,127 +90,115 @@
         .section strong {
             color: #ffffff;
         }
-        .exchange-card {
+        
+        /* G-AGENT TASK SECTION STYLES */
+        .task-section {
             background: rgba(155, 89, 182, 0.1);
             border: 1px solid rgba(155, 89, 182, 0.3);
             border-radius: 15px;
-            padding: 30px;
+            padding: 25px;
             margin-bottom: 40px;
         }
-        .exchange-card h3 {
+        .task-section h3 {
             color: #ffffff;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+        .task-section .task-description {
+            color: #bdc3c7;
+            margin-bottom: 25px;
+            font-size: 1rem;
+        }
+        
+        /* VISUALIZATION CONTAINER */
+        .viz-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        .viz-box {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(10, 10, 10, 0.6);
+            border: 1px solid rgba(155, 89, 182, 0.2);
+            border-radius: 10px;
+            padding: 20px;
+        }
+        .viz-box h4 {
+            color: #9b59b6;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .viz-box iframe {
+            width: 100%;
+            height: 300px;
+            border: none;
+            border-radius: 5px;
+        }
+        
+        /* BOUNDED REASONING TEXT BOX */
+        .reasoning-box {
+            background: rgba(10, 10, 10, 0.8);
+            border: 1px solid rgba(155, 89, 182, 0.4);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        .reasoning-box h4 {
+            color: #9b59b6;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .reasoning-box .ai-badge {
+            background: linear-gradient(90deg, #9b59b6, #8e44ad);
+            color: #ffffff;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        .reasoning-content {
+            color: #bdc3c7;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        /* TECHNICAL OVERVIEW */
+        .tech-overview {
+            background: rgba(155, 89, 182, 0.1);
+            border-left: 4px solid #9b59b6;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 40px 0;
+        }
+        .tech-overview h3 {
+            color: #9b59b6;
             margin-bottom: 15px;
             font-size: 1.3rem;
         }
-        .exchange-card ul {
-            list-style: none;
-            margin-left: 0;
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
         }
-        .exchange-card li {
-            background: rgba(10, 10, 10, 0.6);
-            border-left: 4px solid #9b59b6;
-            padding: 15px;
-            margin-bottom: 10px;
-            border-radius: 8px;
-            color: #bdc3c7;
-        }
-        /* Form Styles */
-        .form-section {
-            background: rgba(10, 10, 10, 0.6);
-            border: 1px solid rgba(155, 89, 182, 0.3);
+        .tech-tag {
+            background: #9b59b6;
+            color: #ffffff;
+            padding: 5px 15px;
             border-radius: 15px;
-            padding: 40px;
+            font-size: 0.9rem;
         }
-        .form-section h2 {
-            color: #9b59b6;
-            font-size: 1.8rem;
-            margin-bottom: 30px;
-            text-align: center;
-            border-bottom: 1px solid rgba(155, 89, 182, 0.3);
-            padding-bottom: 15px;
-        }
-        .form-group {
-            margin-bottom: 25px;
-        }
-        .form-group label {
-            display: block;
-            color: #9b59b6;
-            font-weight: bold;
-            margin-bottom: 8px;
-            font-size: 1rem;
-        }
-        .form-group input,
-        .form-group textarea,
-        .form-group select {
-            width: 100%;
-            padding: 12px 15px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 2px solid rgba(155, 89, 182, 0.3);
-            border-radius: 8px;
-            color: #ffffff;
-            font-size: 1rem;
-            font-family: 'Arial', sans-serif;
-            transition: all 0.3s ease;
-        }
-        .form-group input:focus,
-        .form-group textarea:focus,
-        .form-group select:focus {
-            outline: none;
-            border-color: #9b59b6;
-            background: rgba(255, 255, 255, 0.08);
-            box-shadow: 0 0 10px rgba(155, 89, 182, 0.3);
-        }
-        .form-group textarea {
-            min-height: 120px;
-            resize: vertical;
-        }
-        /* File Upload Styling */
-        .form-group input[type="file"] {
-            padding: 10px;
-            border: 2px dashed rgba(155, 89, 182, 0.5);
-            cursor: pointer;
-        }
-        .form-group input[type="file"]::file-selector-button {
-            border: 2px solid #9b59b6;
-            background: linear-gradient(90deg, #9b59b6, #8e44ad);
-            color: #ffffff;
-            padding: 8px 16px;
-            border-radius: 20px;
-            cursor: pointer;
-            margin-right: 15px;
-            font-weight: bold;
-            transition: all 0.3s ease;
-        }
-        .form-group input[type="file"]::file-selector-button:hover {
-            background: linear-gradient(90deg, #8e44ad, #7d3c98);
-        }
-        .optional-text {
-            color: #7f8c8d;
-            font-size: 0.85rem;
-            font-weight: normal;
-        }
-        .submit-btn {
-            display: block;
-            width: 100%;
-            padding: 15px;
-            border-radius: 30px;
-            border: 2px solid #9b59b6;
-            background: linear-gradient(90deg, #9b59b6, #8e44ad);
-            color: #ffffff;
-            font-size: 1.1rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-family: 'Arial', sans-serif;
-        }
-        .submit-btn:hover {
-            background: linear-gradient(90deg, #8e44ad, #7d3c98);
-            transform: translateY(-2px);
-            box-shadow: 0 5px 20px rgba(155, 89, 182, 0.4);
-        }
+        
+        /* BACK BUTTON */
         .back-container {
             text-align: center;
-            margin-top: 40px;
+            margin-top: 60px;
         }
         .back-btn {
             display: inline-block;
@@ -227,6 +215,8 @@
             background: linear-gradient(90deg, #9b59b6, #8e44ad);
             transform: translateY(-3px);
         }
+        
+        /* FOOTER */
         footer {
             background: rgba(10, 10, 10, 0.95);
             padding: 30px;
@@ -235,11 +225,13 @@
             color: #bdc3c7;
             font-size: 0.9rem;
         }
+        
         @media (max-width: 768px) {
-            .project-container { padding: 120px 20px 60px; }
+            .project-container { padding: 140px 20px 60px; }
             .project-header h1 { font-size: 2.2rem; }
             .section h2 { font-size: 1.4rem; }
-            .form-section { padding: 25px; }
+            .viz-container { flex-direction: column; }
+            .viz-box { min-width: 100%; }
             nav ul { gap: 15px; }
         }
     </style>
@@ -255,79 +247,257 @@
 
     <div class="project-container">
         <div class="project-header">
-            <span class="project-badge">Package 3</span>
-            <h1>Let's Build Together</h1>
-            <p>An open invitation to collaborate on my next big build.</p>
+            <span class="project-badge">AI Agent Engineering</span>
+            <h1>AI Agent Engineering Skills: A Project Ready Email Automation Agent</h1>
+            <p>G-agent: An autonomous multi-system Gmail agent that runs on a schedule, processes thousands of emails daily, and syncs across desktop and mobile platforms.</p>
         </div>
 
+        <!-- ARCHITECTURE OVERVIEW -->
         <div class="section">
-            <h2>An Opportunity for Exchange</h2>
-            <p>I recently completed <strong>Package 2 (GIRL, the Butler)</strong>, and because of that intensive focus, I haven't started on my next project yet. I want to use this space to offer a unique opportunity for you to participate in my growth while we build something valuable for your business.</p>
+            <h2>G-agent Architecture</h2>
+            <p>G-agent is a Python-based autonomous email management system running on Google Cloud Platform via GitHub Actions workflows. It operates on a scheduled basis (hourly or manually triggered) and performs seven distinct email management tasks, each with specialized logic and real-time metrics tracking to Weights & Biases. The system architecture ensures complete observability into agent performance without modifying core email-processing logic.</p>
             
-            <div class="exchange-card">
-                <h3>How the Exchange Works</h3>
-                <ul>
-                    <li><strong>The Prototype:</strong> You share your current project challenge with me. I will build a working prototype of your data pipeline or dashboard for your reference, so you can experience exactly what it is like to work with me.</li>
-                    <li><strong>The Portfolio:</strong> In return, I will display your project request on this page as a demonstration of my experience.</li>
-                    <li><strong>The Reference:</strong> You provide a reference detailing your experience as the client during this process.</li>
-                    <li><strong>The Contract:</strong> If you decide you want to take the prototype to a fully completed, production-ready system, you are welcome to draw up a contract for the final build, which I will review.</li>
-                </ul>
+            <div class="tech-overview">
+                <h3>Technical Implementation</h3>
+                <p><strong>Core Integration:</strong> Metrics stream directly from Python agent → W&B cloud → Embedded dashboards</p>
+                <p><strong>Skill Names Tracked:</strong> spam, promo, receipt, github, github_age, shein, support</p>
+                <p><strong>Per-Run Data Structure:</strong> Config settings, time-series counters for each skill (searches, reads, actions by type, total actions, processing_time_sec)</p>
+                
+                <div class="tech-stack">
+                    <span class="tech-tag">Python 3.11</span>
+                    <span class="tech-tag">Gmail API v1</span>
+                    <span class="tech-tag">Google Cloud Functions</span>
+                    <span class="tech-tag">Cloud Scheduler</span>
+                    <span class="tech-tag">OAuth 2.0 Service Account</span>
+                    <span class="tech-tag">Weights & Biases 0.31.2</span>
+                    <span class="tech-tag">GitHub Actions</span>
+                    <span class="tech-tag">Firebase Cloud Messaging</span>
+                </div>
             </div>
         </div>
 
+        <!-- TASK 1: SPAM DELETION -->
         <div class="section">
-            <div class="form-section">
-                <h2>Submit Your Project Interest</h2>
-                <p style="text-align: center; margin-bottom: 30px; color: #bdc3c7;">Fill out the form below to propose our exchange. Required fields are marked with *.</p>
+            <h2>Task 1: Permanent Deletion of Spam</h2>
+            <div class="task-section">
+                <h3>Spam Detection & Removal</h3>
+                <p class="task-description">Real-time metrics track: spam/searches (Gmail searches performed), spam/reads (emails analyzed), spam/actions_delete (spam removed), spam/processing_time_sec (duration from search to deletion).</p>
                 
-                <!-- Formspree form with file upload support -->
-                <form action="https://formspree.io/f/mqeryqqq" method="POST" enctype="multipart/form-data">
-                    
-                    <div class="form-group">
-                        <label for="name">Your Name *</label>
-                        <input type="text" name="name" id="name" required placeholder="Enter your name">
+                <div class="viz-container">
+                    <div class="viz-box">
+                        <h4>Daily Spam Deletions (Boxplot)</h4>
+                        <!-- Replace with your actual W&B iframe URL from g-agent-email-automation project -->
+                        <iframe src="https://wandb.ai/jalisa-/g-agent-email-automation/reports/Spam-Deletions-Daily--Vmlldzo..." 
+                                title="Spam Deletions Boxplot"></iframe>
                     </div>
-
-                    <div class="form-group">
-                        <label for="email">Your Email *</label>
-                        <input type="email" name="email" id="email" required placeholder="Enter your email">
+                    <div class="viz-box">
+                        <h4>Deletion Processing Time</h4>
+                        <!-- Replace with your actual W&B iframe URL from g-agent-email-automation project -->
+                        <iframe src="https://wandb.ai/jalisa-/g-agent-email-automation/reports/Spam-Processing-Time--Vmlldzo..." 
+                                title="Spam Processing Time"></iframe>
                     </div>
-
-                    <div class="form-group">
-                        <label for="project-interest">Project Interest / Description *</label>
-                        <textarea name="project_interest" id="project-interest" required placeholder="Briefly describe your current project challenge and what you need built."></textarea>
+                </div>
+                
+                <div class="reasoning-box">
+                    <h4><span class="ai-badge">AI-ASSISTED EXPLANATION</span> What This Means For You</h4>
+                    <div class="reasoning-content" id="spam-reasoning">
+                        <!-- Auto-updated from GitHub reports folder via GitHub Actions -->
+                        Loading automated reasoning from latest G-agent run...
                     </div>
+                </div>
+            </div>
+        </div>
 
-                    <div class="form-group">
-                        <label for="tools">Tools You Want Me to Use *</label>
-                        <input type="text" name="tools" id="tools" required placeholder="e.g., Python, SQL, R Shiny, Supabase, Chart.js, etc.">
+        <!-- TASK 2: EXPIRED PROMOTIONS -->
+        <div class="section">
+            <h2>Task 2: Permanent Deletion of Expired Promotional Emails</h2>
+            <div class="task-section">
+                <h3>Promotion Expiration Tracking</h3>
+                <p class="task-description">Monitors promotional emails for expiration dates, coupon deadlines, and limited-time offers. Once an offer expires, the email is automatically removed to prevent inbox clutter with irrelevant promotions.</p>
+                
+                <div class="viz-container">
+                    <div class="viz-box">
+                        <h4>Expired Promotions Deleted Daily</h4>
+                        <iframe src="https://wandb.ai/jalisa-/g-agent-email-automation/reports/Expired-Promotions-Daily--Vmlldzo..." 
+                                title="Expired Promotions Boxplot"></iframe>
                     </div>
-
-                    <div class="form-group">
-                        <label for="statistics">Statistics You Need *</label>
-                        <input type="text" name="statistics" id="statistics" required placeholder="e.g., TF-IDF, Linear Regression, ROI, Descriptive Stats, etc.">
+                    <div class="viz-box">
+                        <h4>Expiration Check Processing Time</h4>
+                        <iframe src="https://wandb.ai/jalisa-/g-agent-email-automation/reports/Promotion-Processing-Time--Vmlldzo..." 
+                                title="Promotion Processing Time"></iframe>
                     </div>
-
-                    <div class="form-group">
-                        <label for="design">Design Preference *</label>
-                        <textarea name="design" id="design" required placeholder="Describe the layout, dashboard style, or UI/UX you prefer."></textarea>
+                </div>
+                
+                <div class="reasoning-box">
+                    <h4><span class="ai-badge">AI-ASSISTED EXPLANATION</span> Why This Matters</h4>
+                    <div class="reasoning-content" id="promotions-reasoning">
+                        Loading automated reasoning from latest G-agent run...
                     </div>
+                </div>
+            </div>
+        </div>
 
-                    <div class="form-group">
-                        <label for="logo-upload">Upload Your Logo <span class="optional-text">(Optional)</span></label>
-                        <input type="file" name="logo_upload" id="logo-upload" accept="image/*">
+        <!-- TASK 3: RECEIPT ATTACHMENTS -->
+        <div class="section">
+            <h2>Task 3: Receipt Attachment Filing</h2>
+            <div class="task-section">
+                <h3>Receipt Organization</h3>
+                <p class="task-description">Scans emails for receipt attachments (PDF, JPG, PNG), extracts relevant metadata (vendor, date, amount), and files them in a designated Google Drive folder for easy access during tax season or expense reporting.</p>
+                
+                <div class="viz-container">
+                    <div class="viz-box">
+                        <h4>Receipts Filed Per Day</h4>
+                        <iframe src="https://wandb.ai/jalisa-/g-agent-email-automation/reports/Receipts-Filed-Daily--Vmlldzo..." 
+                                title="Receipts Filed Boxplot"></iframe>
                     </div>
-
-                    <div class="form-group">
-                        <label for="color-scheme">Upload Color Scheme <span class="optional-text">(Optional)</span></label>
-                        <input type="file" name="color_scheme" id="color-scheme" accept="image/*,.txt,.css">
+                    <div class="viz-box">
+                        <h4>Receipt Processing Duration</h4>
+                        <iframe src="https://wandb.ai/jalisa-/g-agent-email-automation/reports/Receipt-Processing-Time--Vmlldzo..." 
+                                title="Receipt Processing Time"></iframe>
                     </div>
+                </div>
+                
+                <div class="reasoning-box">
+                    <h4><span class="ai-badge">AI-ASSISTED EXPLANATION</span> The Practical Benefit</h4>
+                    <div class="reasoning-content" id="receipts-reasoning">
+                        Loading automated reasoning from latest G-agent run...
+                    </div>
+                </div>
+            </div>
+        </div>
 
-                    <!-- Hidden subject line for your email inbox organization -->
-                    <input type="hidden" name="_subject" value="New P3 Project Exchange Proposal!">
+        <!-- TASK 4: SUPPORT THREADS -->
+        <div class="section">
+            <h2>Task 4: Support Threads Notifications</h2>
+            <div class="task-section">
+                <h3>Customer Support Prioritization</h3>
+                <p class="task-description">Identifies emails from customer support platforms and sends push notifications to Android devices, ensuring timely responses to critical support tickets.</p>
+                
+                <div class="viz-container">
+                    <div class="viz-box">
+                        <h4>Support Notifications Sent Daily</h4>
+                        <iframe src="https://wandb.ai/jalisa-/g-agent-email-automation/reports/Support-Notifications-Daily--Vmlldzo..." 
+                                title="Support Notifications Boxplot"></iframe>
+                    </div>
+                    <div class="viz-box">
+                        <h4>Notification Processing Time</h4>
+                        <iframe src="https://wandb.ai/jalisa-/g-agent-email-automation/reports/Support-Processing-Time--Vmlldzo..." 
+                                title="Support Processing Time"></iframe>
+                    </div>
+                </div>
+                
+                <div class="reasoning-box">
+                    <h4><span class="ai-badge">AI-ASSISTED EXPLANATION</span> Business Impact</h4>
+                    <div class="reasoning-content" id="support-reasoning">
+                        Loading automated reasoning from latest G-agent run...
+                    </div>
+                </div>
+            </div>
+        </div>
 
-                    <button type="submit" class="submit-btn">Submit Proposal</button>
-                </form>
+        <!-- TASK 5: GITHUB NOTIFICATIONS -->
+        <div class="section">
+            <h2>Task 5: Labelling and Purging of GitHub Notification Emails</h2>
+            <div class="task-section">
+                <h3>Developer Workflow Automation</h3>
+                <p class="task-description">Labels GitHub notification emails with "Social" category, archives them for 30 days of reference, then automatically purges them after the retention period to maintain inbox efficiency for developers.</p>
+                
+                <div class="viz-container">
+                    <div class="viz-box">
+                        <h4>GitHub Emails Processed Daily</h4>
+                        <iframe src="https://wandb.ai/jalisa-/g-agent-email-automation/reports/GitHub-Processing-Daily--Vmlldzo..." 
+                                title="GitHub Processing Boxplot"></iframe>
+                    </div>
+                    <div class="viz-box">
+                        <h4>GitHub Processing Duration</h4>
+                        <iframe src="https://wandb.ai/jalisa-/g-agent-email-automation/reports/GitHub-Processing-Time--Vmlldzo..." 
+                                title="GitHub Processing Time"></iframe>
+                    </div>
+                </div>
+                
+                <div class="reasoning-box">
+                    <h4><span class="ai-badge">AI-ASSISTED EXPLANATION</span> Technical Efficiency</h4>
+                    <div class="reasoning-content" id="github-reasoning">
+                        Loading automated reasoning from latest G-agent run...
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TASK 6: SHEIN EMAILS -->
+        <div class="section">
+            <h2>Task 6: Clearing Non-Order Shein Emails</h2>
+            <div class="task-section">
+                <h3>E-commerce Email Management</h3>
+                <p class="task-description">Filters Shein promotional emails while preserving order confirmations and shipping updates. Non-order emails (promotions, newsletters) are automatically cleared, keeping only transaction-related communications.</p>
+                
+                <div class="viz-container">
+                    <div class="viz-box">
+                        <h4>Shein Emails Cleared Daily</h4>
+                        <iframe src="https://wandb.ai/jalisa-/g-agent-email-automation/reports/Shein-Processing-Daily--Vmlldzo..." 
+                                title="Shein Processing Boxplot"></iframe>
+                    </div>
+                    <div class="viz-box">
+                        <h4>Shein Processing Time</h4>
+                        <iframe src="https://wandb.ai/jalisa-/g-agent-email-automation/reports/Shein-Processing-Time--Vmlldzo..." 
+                                title="Shein Processing Time"></iframe>
+                    </div>
+                </div>
+                
+                <div class="reasoning-box">
+                    <h4><span class="ai-badge">AI-ASSISTED EXPLANATION</span> Personal Productivity</h4>
+                    <div class="reasoning-content" id="shein-reasoning">
+                        Loading automated reasoning from latest G-agent run...
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- W&B INTEGRATION DETAILS -->
+        <div class="section">
+            <h2>Real-Time Metrics Integration</h2>
+            <div class="tech-overview">
+                <h3>Weights & Biases Observability Pipeline</h3>
+                <p><strong>Project:</strong> g-agent-email-automation (entity: jalisa-)</p>
+                <p><strong>Workflow Execution:</strong></p>
+                <ol style="color: #bdc3c7; margin-left: 20px;">
+                    <li><strong>Trigger:</strong> GitHub Actions workflow (sweep.yml) runs hourly or manually</li>
+                    <li><strong>Environment:</strong> WANDB_API_KEY injected from repository secrets</li>
+                    <li><strong>Agent Run:</strong> python loop.py executes G-agent</li>
+                    <li><strong>Metric Collection:</strong> W&B initializes on first tool call, each skill execution logs real-time metrics</li>
+                    <li><strong>Finalization:</strong> log_final_summary() closes W&B run with aggregated data</li>
+                </ol>
+                <p><strong>Files Modified:</strong> tools.py (core instrumentation), loop.py (finalization), sweep.yml (environment config), requirements.txt (wandb dependency)</p>
+            </div>
+        </div>
+
+        <!-- BOUNDED REASONING IMPLEMENTATION -->
+        <div class="section">
+            <h2>Automated Reasoning System Design</h2>
+            <div class="tech-overview">
+                <h3>GitHub Actions → AI Agent → Portfolio Updates</h3>
+                <p><strong>Implementation Plan:</strong> Create a second GitHub Actions workflow that:</p>
+                
+                <div class="tech-stack" style="margin-top: 15px; margin-bottom: 20px;">
+                    <span class="tech-tag">GitHub API Access</span>
+                    <span class="tech-tag">Python Script</span>
+                    <span class="tech-tag">W&B API</span>
+                    <span class="tech-tag">OpenAI GPT-4/Claude</span>
+                    <span class="tech-tag">JSON Processing</span>
+                    <span class="tech-tag">GitHub Pages Update</span>
+                </div>
+                
+                <p><strong>Step-by-Step Flow:</strong></p>
+                <ol style="color: #bdc3c7; margin-left: 20px;">
+                    <li><strong>Trigger:</strong> After each G-agent run completes</li>
+                    <li><strong>Data Fetch:</strong> Python script pulls latest W&B metrics via API</li>
+                    <li><strong>AI Processing:</strong> GPT-4 analyzes metrics, generates plain-language explanations</li>
+                    <li><strong>Format:</strong> Creates JSON file: {spam: "explanation", promotions: "explanation"...}</li>
+                    <li><strong>Update:</strong> Commits JSON to portfolio repo, triggers page refresh</li>
+                    <li><strong>Display:</strong> JavaScript fetches JSON, populates reasoning boxes</li>
+                </ol>
+                
+                <p><strong>Security:</strong> Explanations contain only aggregated metrics - no PII, email content, or sensitive data.</p>
             </div>
         </div>
 
@@ -339,5 +509,64 @@
     <footer>
         <p>&copy; 2026 Jalisa Bass | Data Engineer & Analytics Developer</p>
     </footer>
+
+    <!-- JavaScript for auto-updating reasoning boxes -->
+    <script>
+        // This fetches explanations from a JSON file that will be generated
+        // by your GitHub Actions workflow and stored in your portfolio repo
+        
+        async function updateReasoningBoxes() {
+            const reasoningIds = [
+                'spam-reasoning',
+                'promotions-reasoning', 
+                'receipts-reasoning',
+                'support-reasoning',
+                'github-reasoning',
+                'shein-reasoning'
+            ];
+            
+            try {
+                // Fetch the explanations JSON file that your GitHub Actions will generate
+                const response = await fetch('https://yellowjacketblack.github.io/g-agent-explanations.json');
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    
+                    // Update each reasoning box with the corresponding explanation
+                    document.getElementById('spam-reasoning').innerHTML = data.spam || 
+                        "G-agent automatically removes spam emails daily, saving manual filtering time.";
+                    document.getElementById('promotions-reasoning').innerHTML = data.promotions ||
+                        "Expired promotions are cleared automatically, keeping your inbox focused on current opportunities.";
+                    document.getElementById('receipts-reasoning').innerHTML = data.receipts ||
+                        "Receipts are organized in one place for easy access during tax season or expense reporting.";
+                    document.getElementById('support-reasoning').innerHTML = data.support ||
+                        "Critical support emails trigger immediate notifications to ensure timely responses.";
+                    document.getElementById('github-reasoning').innerHTML = data.github ||
+                        "GitHub notifications are managed efficiently with automatic archiving and cleanup.";
+                    document.getElementById('shein-reasoning').innerHTML = data.shein ||
+                        "Only order-related emails are kept, while promotions are automatically filtered out.";
+                } else {
+                    // Fallback explanations if JSON file doesn't exist yet
+                    setFallbackExplanations();
+                }
+            } catch (error) {
+                console.error('Failed to load explanations:', error);
+                setFallbackExplanations();
+            }
+        }
+        
+        function setFallbackExplanations() {
+            // Fallback content until your automated system is implemented
+            const fallbackText = "Automated reasoning updates will appear here once the GitHub Actions workflow is configured. The system will analyze G-agent's latest performance metrics and generate plain-language explanations for each task.";
+            
+            document.querySelectorAll('.reasoning-content').forEach(box => {
+                box.innerHTML = fallbackText;
+            });
+        }
+        
+        // Update on page load and every 5 minutes
+        document.addEventListener('DOMContentLoaded', updateReasoningBoxes);
+        setInterval(updateReasoningBoxes, 300000); // 5 minutes
+    </script>
 </body>
 </html>
