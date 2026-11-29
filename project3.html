@@ -111,33 +111,83 @@
         }
         
         /* VISUALIZATION CONTAINER */
-        .viz-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            margin-bottom: 25px;
-        }
-        .viz-box {
-            flex: 1;
-            min-width: 300px;
-            background: rgba(10, 10, 10, 0.6);
-            border: 1px solid rgba(155, 89, 182, 0.2);
-            border-radius: 10px;
-            padding: 20px;
-        }
-        .viz-box h4 {
-            color: #9b59b6;
-            font-size: 1rem;
-            margin-bottom: 15px;
-            text-align: center;
-        }
-        .viz-box iframe {
-            width: 100%;
-            height: 300px;
-            border: none;
-            border-radius: 5px;
-        }
-        
+        /* Task 1 (Spam) */
+        <div class="viz-container">
+    <div class="viz-box">
+        <h4>Spam Processing Metrics</h4>
+        <iframe src="/assets/charts/spam_chart.html" title="Spam Processing Metrics"></iframe>
+    </div>
+    <div class="viz-box">
+        <h4>Spam Performance Over Time</h4>
+        <iframe src="about:blank" title="Consolidated View"></iframe>
+    </div>
+</div>
+        /* Task 2 (Promotions) */
+        <div class="viz-container">
+    <div class="viz-box">
+        <h4>Promotion Processing Metrics</h4>
+        <iframe src="/assets/charts/promo_chart.html" title="Promotion Processing Metrics"></iframe>
+    </div>
+    <div class="viz-box">
+        <h4>Promotion Performance Over Time</h4>
+        <iframe src="about:blank" title="Consolidated View"></iframe>
+    </div>
+</div>
+        /* Task 3 (Receipts) */
+        <div class="viz-container">
+    <div class="viz-box">
+        <h4>Receipt Processing Metrics</h4>
+        <iframe src="/assets/charts/receipt_chart.html" title="Receipt Processing Metrics"></iframe>
+    </div>
+    <div class="viz-box">
+        <h4>Receipt Performance Over Time</h4>
+        <iframe src="about:blank" title="Consolidated View"></iframe>
+    </div>
+</div>
+        /* Task 4 (Support) */
+        <div class="viz-container">
+    <div class="viz-box">
+        <h4>Support Processing Metrics</h4>
+        <iframe src="/assets/charts/support_chart.html" title="Support Processing Metrics"></iframe>
+    </div>
+    <div class="viz-box">
+        <h4>Support Performance Over Time</h4>
+        <iframe src="about:blank" title="Consolidated View"></iframe>
+    </div>
+</div>
+        /* Task 5 (GitHub) */
+        <div class="viz-container">
+    <div class="viz-box">
+        <h4>GitHub Notification Metrics</h4>
+        <iframe src="/assets/charts/github_chart.html" title="GitHub Notification Metrics"></iframe>
+    </div>
+    <div class="viz-box">
+        <h4>GitHub Aging Metrics</h4>
+        <iframe src="/assets/charts/github_age_chart.html" title="GitHub Aging Metrics"></iframe>
+    </div>
+</div>
+        /* Task 5 (GitHub) */
+        <div class="viz-container">
+    <div class="viz-box">
+        <h4>GitHub Notification Metrics</h4>
+        <iframe src="/assets/charts/github_chart.html" title="GitHub Notification Metrics"></iframe>
+    </div>
+    <div class="viz-box">
+        <h4>GitHub Aging Metrics</h4>
+        <iframe src="/assets/charts/github_age_chart.html" title="GitHub Aging Metrics"></iframe>
+    </div>
+</div>
+        /* Task 6 (Shein) */
+        <div class="viz-container">
+    <div class="viz-box">
+        <h4>Shein Email Metrics</h4>
+        <iframe src="/assets/charts/shein_chart.html" title="Shein Email Metrics"></iframe>
+    </div>
+    <div class="viz-box">
+        <h4>Shein Performance Over Time</h4>
+        <iframe src="about:blank" title="Consolidated View"></iframe>
+    </div>
+</div>
         /* BOUNDED REASONING TEXT BOX */
         .reasoning-box {
             background: rgba(10, 10, 10, 0.8);
@@ -251,6 +301,10 @@
             <h1>AI Agent Engineering Skills: A Project Ready Email Automation Agent</h1>
             <p>G-agent: An autonomous multi-system Gmail agent that runs on a schedule, processes thousands of emails daily, and syncs across desktop and mobile platforms.</p>
         </div>
+        <p style="color: #bdc3c7; font-size: 1rem; margin-top: 10px;">
+        Charts auto-updated: <span id="chart-update-time">Checking...</span>
+    </p>
+</div>
 
         <!-- ARCHITECTURE OVERVIEW -->
         <div class="section">
@@ -527,7 +581,7 @@
             
             try {
                 // Fetch the explanations JSON file that your GitHub Actions will generate
-                const response = await fetch('https://yellowjacketblack.github.io/g-agent-explanations.json');
+                const response = await fetch('https://yellowjacketblack.github.io/parsed_metrics.json');
                 
                 if (response.ok) {
                     const data = await response.json();
@@ -553,6 +607,8 @@
                 console.error('Failed to load explanations:', error);
                 setFallbackExplanations();
             }
+            document.getElementById('chart-update-time').textContent = 
+    data.generated_at ? `Last updated ${data.generated_at}` : 'Recently';
         }
         
         function setFallbackExplanations() {
