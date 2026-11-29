@@ -29,7 +29,7 @@ jobs:
           path: .g-agent
           sparse-checkout: |
             reports
-            .github/scripts
+            scripts
 
       - uses: actions/setup-python@v5
         with:
@@ -39,13 +39,13 @@ jobs:
 
       - name: Parse reports
         run: |
-          python .g-agent/.github/scripts/parse_reports.py \
+          python .g-agent/scripts/parse_reports.py \
             --reports .g-agent/reports \
             --out parsed_metrics.json
 
       - name: Render charts
         run: |
-          python .github/scripts/generate_charts.py \
+          python scripts/generate_charts.py \
             --metrics parsed_metrics.json \
             --out assets/charts
 
