@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-02T11:24:39",
+  "generated_at": "2026-12-03T15:22:18",
   "source": ".g-agent/reports",
   "files_parsed": 17,
-  "runs_total": 51,
-  "runs_live": 47,
+  "runs_total": 52,
+  "runs_live": 48,
   "runs_skipped_dry": 4,
-  "failures_seen": 365,
+  "failures_seen": 372,
   "unknown_lines": 1,
   "skills": [
     "github",
@@ -984,6 +984,6 @@
     21,
     14,
     7,
-    7
+    14
   ]
 }
