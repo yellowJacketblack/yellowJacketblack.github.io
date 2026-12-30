@@ -207,54 +207,53 @@
     <div class="project-container">
         <div class="project-header">
             <span class="project-badge">Package 1</span>
-            <h1>Game Search Trends Analytics Dashboard</h1>
-            <p>Interactive R Shiny dashboard analyzing gaming search trends</p>
+            <h1> Gaming and Just Chatting Stream Trends </h1>
+            <p>Real-time analytics for gaming stream performance & trends</p>
         </div>
 
         <div class="section">
             <h2>Project Overview</h2>
-            <p>This interactive dashboard analyzes <strong>Google Trends data</strong> for popular gaming search terms, providing real-time insights into search interest patterns, regional distribution, and emerging query trends. Built as a production-grade analytics tool, it helps content creators and gaming industry professionals identify trending topics and optimize their content strategy.</p>
-            <p>The dashboard covers the search terms: <strong>hunt</strong>, <strong>new world</strong>, <strong>ark</strong>, <strong>smash</strong>, and <strong>rust</strong>, analyzing data from <strong>April 20, 2026 to July 20, 2026</strong> across the <strong>United States</strong>.</p>
+            <p>This <strong>production-grade analytics dashboard</strong> analyzes live Twitch streaming data to provide real-time insights into gaming trends, viewer engagement, and streamer performance. Built with <strong>R, PostgreSQL, and Quarto</strong>, it tracks 100+ streams daily across gaming categories.</p>
+            <p>The dashboard separates gaming streams from non-gaming content (Just Chatting, IRL, Talk Shows), analyzes viewer count patterns, identifies trending tags, and provides statistical summaries for data-driven content strategy. It processes data in real-time from a PostgreSQL database hosted on Supabase with SSL encryption.</p>
         </div>
 
         <div class="section">
             <h2>Key Features</h2>
             <ul>
-                <li><strong>Search Term Selection:</strong> Interactive dropdown to analyze individual game terms</li>
-                <li><strong>Key Metrics:</strong> Total data points, average search interest, and peak search interest</li>
-                <li><strong>Search Interest Over Time:</strong> Daily search interest visualization with relative scoring (0-100)</li>
-                <li><strong>All Terms Comparison:</strong> Side-by-side trend comparison across all 5 game terms</li>
-                <li><strong>Regional Interest Distribution:</strong> State-by-state search interest breakdown</li>
-                <li><strong>Related Queries Analysis:</strong> Top queries and rising queries identification</li>
-                <li><strong>Most Frequent Related Queries:</strong> Word cloud visualization for selected terms</li>
-                <li><strong>Basic Statistics:</strong> Statistical summary of search interest data</li>
-                <li><strong>Regional Interest Comparison:</strong> Multi-term regional analysis</li>
-                <li><strong>Growth Strategy Tips:</strong> Actionable insights based on rising query trends</li>
+                <li><strong>Dual Analytics Views:</strong> "All top 100" streams vs "Gaming only" filtered analysis</li>
+                <li><strong>Real-time Metrics:</strong> Live value boxes showing latest day streamers, peak viewers, average viewers</li>
+                <li><strong>Time Series Analysis:</strong> Daily unique streamers tracking with viewer trend visualization</li>
+                <li><strong>Tag Cloud Visualization:</strong> Word clouds showing most frequent stream tags for content strategy</li>
+                <li><strong>Statistical Summaries:</strong> Mean, median, mode, range, variance, and standard deviation calculations</li>
+                <li><strong>Weekday Analysis:</strong> Performance variation by day of week for scheduling optimization</li>
+                <li><strong>Latest Streams Table:</strong> Real-time snapshot of currently active high-viewer streams</li>
+                <li><strong>Growth Strategy Tips:</strong> Actionable insights based on high-viewer stream patterns</li>
             </ul>
         </div>
 
         <div class="tech-stack">
             <h3>Tech Stack</h3>
             <ul>
-                <li>R</li>
-                <li>R Shiny</li>
-                <li>ggplot2</li>
+                <li>R & R Shiny</li>
+                <li>Quarto Dashboard</li>
+                <li>PostgreSQL 18</li>
+                <li>Supabase Cloud</li>
+                <li>RPostgres Library</li>
+                <li>dplyr / ggplot2</li>
                 <li>wordcloud2</li>
-                <li>dplyr</li>
-                <li>tidyr</li>
-                <li>lubridate</li>
-                <li>readr</li>
-                <li>Google Trends CSV</li>
-                <li>Posit Connect Cloud</li>
-                <li>Git/GitHub</li>
+                <li>lubridate / tidyr</li>
+                <li>JSON Data Processing</li>
+                <li>GitHub Pages Deployment</li>
+                <li>SSL Encryption</li>
+                <li>Real-time Data Pipeline</li>
             </ul>
         </div>
 
         <div class="dashboard-preview">
-            <h3>Live Dashboard</h3>
-            <p>Click below to interact with the live dashboard deployed on Posit Connect Cloud</p>
-            <a href="https://01a15b30-9905-d20c-4991-f81294fbf539.share.connect.posit.cloud/" target="_blank" rel="noopener" class="live-btn">
-                View Live Dashboard →
+            <h3>Repository & Live Demo</h3>
+            <p>Click below to view my dashboard</p>
+            <a href="https://github.com/yellowJacketblack/gaming" target="_blank" rel="noopener" class="live-btn">
+                View GitHub Repository →
             </a>
         </div>
 
@@ -262,10 +261,11 @@
             <h2>Use Case</h2>
             <p>This dashboard is ideal for:</p>
             <ul>
-                <li><strong>Gaming content creators</strong> identifying trending topics for videos and streams</li>
-                <li><strong>Game developers</strong> tracking competitor search interest</li>
-                <li><strong>Marketing teams</strong> optimizing campaign timing based on search trends</li>
-                <li><strong>Data analysts</strong> demonstrating interactive visualization capabilities</li>
+                <li><strong>Streaming Agencies:</strong> Monitoring talent performance across gaming categories</li>
+                <li><strong>Content Creators:</strong> Identifying trending games and optimal streaming times</li>
+                <li><strong>Game Developers:</strong> Tracking community engagement with specific titles</li>
+                <li><strong>Data Analysts:</strong> Demonstrating real-time dashboard development with R & PostgreSQL</li>
+                <li><strong>Marketing Teams:</strong> Optimizing campaign timing based on viewer activity patterns</li>
             </ul>
         </div>
 
