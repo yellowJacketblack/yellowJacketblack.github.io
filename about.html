@@ -183,35 +183,33 @@
         <div class="section">
             <h2>Career Journey</h2>
             <h2>Project Portfolio July to August</h2>
-            <h3>Twitch Analytics Dashboard: an R Shiny application</h3>
-            <p>Summer 2026, I was in Bangkok, Thailand. I was introduced to a group of active gaming streamers on Kick, Twitch, and YouTube. They described how they tracked revenue across clips, stream snapshots, and subscription tiers in disconnected spreadsheets, reconciled manually every week, with no way to query historical performance. The challenge — content distribution, pipeline architecture, and data analytics all in one system — became my next personal project.</p>
-            <p>I also discovered LINE during that trip — a Japanese-origin messaging platform offering text messaging, voice and video calls, and social networking, since expanded into a super-app with digital payments, news, and entertainment, widely used across several Asian countries. Watching how those foreign radio teams pushed automated status alerts across their entire network from a single control room, I recognized what LINE's API could become in my own work: an automation service to alert me about my clients' performance and financial developments so I could stay ahead of issues without constantly monitoring dashboards manually.</p>
-            <p>I also unlocked the full arc of JavaScript's event-driven architecture — not just DOM manipulation, but async pipelines, server-side rendering for report pages, and the session-handling logic that would have made the MFA layer possible.</p>
-            <p>The first project to come out of that period was the Twitch Analytics Dashboard: an R Shiny application analyzing Google Trends search data for five game-related terms — hunt, new world, ark, smash, and rust — to surface actionable content strategy insights. Built with dplyr, ggplot2, wordcloud2, and tidyr, the dashboard ingested Google Trends CSV exports covering April through July 2026 and delivered time-series search interest tracking across all five terms, regional interest distribution across U.S. states, related query analysis split into TOP and RISING categories, word cloud visualization of the most frequent related queries, and a basic statistics panel computing mean, median, mode, range, variance, and standard deviation for each term. The dashboard gave streamers a data-driven view of which games were gaining or losing search momentum — so they could align their content with rising trends rather than guess.</p>
+            <h3>Twitch Analytics Dashboard</h3>
+            <p>Personal project | R, SQL, Python, Quarto, Supabase, GitHub Actions</p>
+            <p>This project began in Summer 2026 in Bangkok, after I met gaming streamers who were reconciling performance data by hand in disconnected spreadsheets. As a Bellevue College graduate with a Bachelor of Applied Science in Data Management & Analysis, I turned that problem into an automated analytics website.</p>
+            <p>I first built an R Shiny app, then redesigned it as a Quarto website on GitHub Pages that tracks the top 100 live Twitch streams, with a separate gaming-only view.</p>
+            <p>Data pipeline: A Python script collects Twitch API data on an hourly GitHub Actions schedule and stores it in Supabase (PostgreSQL).</p>
+            <p>Analysis: SQL views calculate medians, spread, 7-day averages, day-over-day changes and the audience share of the top 10 streams.</p>
+            <p>Communication: Dedicated pages pair charts and ranked tables with plain-language summaries that update with the data.</p>
+            <p>Security: Credentials are stored as GitHub secrets, and database access is protected with Row Level Security.</p>
             
-            <h3>GIRL, the Butler — Intelligent Market Listening & ROI Dashboard</h3>
-            <h4>What is GIRL, the Butler?</h4> 
-            <p>Imagine you have a highly intelligent robot assistant who sits inside your computer, reads the internet all day, and tells you exactly what to buy, when to sell, and how much money you made. That is GIRL, the Butler.</p>
-            <p>At its core, GIRL is a private Business Intelligence (BI) dashboard that tracks web mentions and uses social listening tools to find hidden trends. Right now, the dashboard is custom-built to help independent vendors resell designer bags (like Coach, Goyard, and Alo). It tells them which bags people are searching for, alerts them on their phones to buy inventory, tracks their sales, and calculates their exact profit margins every week.</p>
-            <h4>A Versatile Analytical Framework</h4>
-            <p>While GIRL currently focuses on luxury handbags, the true power of this project is its analytical bone structure. The underlying architecture is industry agnostic. Because the system relies on tracking keywords, search volume signals, and financial inputs, you can take the exact same codebase and swap out "designer bags" for "vintage sneakers," "indie video games," "crypto tokens," or "real estate flipping." By simply changing the dictionary of words the system looks for, the entire dashboard adapts, tracking popularity, predicting demand, and calculating ROI for literally any market where people search online and sell for a profit.</p>
-            <h4>How the Mechanics Work</h4>
-            <p>GIRL, the Butler actively processes raw information through a machine learning pipeline to generate actionable insights. Here is how the math works behind the scenes:</p>
-            <h4>Data Ingestion & Social Listening</h4>
-            <p>As the Administrator, I feed the system data from two main sources: Google Trends CSV uploads and AnswerThePublic query responses. The system scans these files to find out what people are asking about, what keywords are "Rising," and what is "Declining."</p>
-            <h4>Text Analysis & Machine Learning</h4>
-            <p>Once the data is in the system, automated scripts process the text using several mathematical models, Term Frequency-Inverse Document Frequency, Named Entity Recognition, and Intent Classification. To predict where the market is going, the dashboard runs Compound Annual Growth Rate, Linear Regression, Pearson Correlation Matrix, and Peak Detection on the search volume data over time.</p>
-            <h4>The Friday Financial Report (ROI)</h4>
-            <p>Every Friday, the system generates a comprehensive financial report. It cross references the strategies the system suggested against the inventory the vendor actually bought and sold. It calculates the time gap between a suggestion and a sale, computes net profit, and even generates a dynamic, common narrative explaining who benefited most from the week's ROI, the vendor or the administrator.</p>
-            <h4>The Dashboard Experience</h4>
-            <p>The platform is built with a strict, role based access system to ensure data privacy and clear workflows:</p>
-            <p><strong>The Administrator (Me):</strong> I input the raw data, run the analysis pipelines, and explain the returns. I act as the data steward, ensuring the machine learning models have fresh information to process.</p>
-            <p><strong>The Seller:</strong> Vendors log in to a secure portal to report their sales, view their Friday financial reports, and see which keywords they should target next.</p>
-            <p><strong>The Viewer:</strong> Clients or investors can log in to a read only portal to view the beautiful, interactive charts (popularity rankings, brand comparisons, emerging vs. declining keywords) to verify the system's effectiveness.</p>
-            <h4>Let's Build Your Version</h4>
-            <p>As the architect and administrator of , I build, operate, and maintain the dashboard. I input the data, tune the machine learning models, and personally explain the returns.</p>
-            <p>If you are viewing this portfolio and want to see how this exact same "bone structure" can be applied to your industry, I am available for direct consultation. You can reach out directly through this site via the contact link and I will walk you through a live demonstration of the math, the analytics, and how we can pivot this engine to track your market and maximize your ROI.</p>
-        </div>
+            <h3>GIRL, the Butler — End-to-End Data Science Project</h3>
+            <p>I designed, built, and operate a market-intelligence and ROI dashboard that turns raw search data into weekly buy/sell decisions and profit reports for independent resellers. The project covers the full data science lifecycle: data ingestion, statistical modeling, NLP, automation, visualization, and explaining results to non-technical users.</p>
+            <h4>Skills Demonstrated</h4>
+            <ul>
+                <li><strong>Data engineering and automation:</strong> Python (pandas) pipelines load Google Trends CSVs and AnswerThePublic query data into a PostgreSQL database (Supabase), then run on a schedule through GitHub Actions.</li>
+                <li><strong>Statistics and forecasting:</strong> Compound Annual Growth Rate, linear regression, Pearson correlation matrices, and peak detection on search-volume time series to measure growth and anticipate demand.</li>
+                <li><strong>Text analytics and NLP:</strong> TF-IDF keyword scoring, named entity recognition to surface competitors, intent classification (purchase, comparison, informational), and week-over-week detection of emerging and declining keywords.</li>
+                <li><strong>Business analytics:</strong> Each week's recommendations are matched against the inventory actually bought and sold, producing action rates, time-to-sale gaps, net profit, ROI, and a plain-language summary of who benefited.</li>
+                <li><strong>Visualization and BI:</strong> An interactive JavaScript dashboard (Chart.js) with popularity rankings, brand comparisons, and emerging-vs-declining keyword views.</li>
+                <li><strong>Product and access design:</strong> Role-based access for three audiences: the administrator who manages the data, sellers who act on it, and read-only viewers who verify results.</li>
+            </ul>
+            <h4>Built to Transfer</h4>
+            <p>The system is industry agnostic. Because it runs on configurable keyword dictionaries, search-volume signals, and financial inputs, the same pipeline can track vintage sneakers, indie games, real estate, or any market where people search online and sell for a profit. Currently it is configured for designer handbags (Coach, Goyard, Alo).</p>
+            
+            <p><strong>Tech stack:</strong> Python, pandas, SQL/PostgreSQL (Supabase), JavaScript, Chart.js, HTML/CSS, GitHub Actions.</p>
+            
+            <h4>Let's Talk</h4>
+            <p>I built, operate, and maintain every layer of this project. If you'd like to see how the same approach would work for your market, reach out through the contact link on this site and I'll walk you through a live demonstration.</p>
 
         <div class="section">
             <h2>KBCS Radio — Data Analyst</h2>
